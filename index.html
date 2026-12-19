@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pek Tugasan 2027 – SK Hutchings</title>
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+background:radial-gradient(1.5px 1.5px at 20% 30%,#fff8,transparent),radial-gradient(1.5px 1.5px at 75% 18%,#fff8,transparent),radial-gradient(2px 2px at 60% 70%,#fff6,transparent),radial-gradient(ellipse at 50% 0,#2b2470,#0c1036 55%,#070a26)}
+header{height:64px;display:flex;align-items:center;gap:10px;padding:8px 14px}
+header img{height:42px}header b{display:block;font-size:17px}header small{color:#b9c0ee;font-size:12px}header div{flex:1}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid #fff3;background:#ffffff14;color:#fff;font-size:17px}
+#app{height:calc(100dvh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 18px 18px;overflow:hidden;position:relative}
+.serif{font-family:Georgia,"Times New Roman",serif;font-variant:small-caps;letter-spacing:.04em}
+.btn{width:min(100%,340px);padding:15px;border:0;border-radius:16px;font-size:17px;font-weight:700;color:#3b2500;background:linear-gradient(#ffd966,#f5a623);box-shadow:0 5px 0 #b3761a,0 8px 22px #f5a62355}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b3761a}
+.hint{color:#b9c0ee;font-size:14px}h1{font-size:32px;text-align:center;color:#ffe9b0}h2{font-size:24px;color:#ffe9b0;text-align:center}
+.pins{display:flex;gap:10px}.pins input{width:58px;height:62px;text-align:center;font-size:28px;color:#fff;border-radius:14px;border:1px solid #fff3;background:#ffffff12;outline:0}
+.pins input:focus{border-color:#ffd966}.err{color:#ff8a8a;min-height:20px;font-size:14px}.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* pek */
+.stage{position:relative;width:min(58vw,230px);aspect-ratio:5/9}.stage.sm{width:min(40vw,160px)}
+.pack{position:absolute;inset:0;touch-action:none}
+.pk{position:absolute;left:0;right:0;background:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M6 9h9v14H6zM17 9h9v14h-9z' fill='none' stroke='%23f0c860' stroke-opacity='.22' stroke-width='1.5'/%3E%3C/svg%3E"),linear-gradient(115deg,#0b5a3a,#13885a 40%,#0b5a3a 60%,#0a4630);
+box-shadow:inset 0 0 0 3px #d9ac3f,0 10px 30px #000a;text-align:center}
+.strip{top:0;height:12%;border-radius:6px 6px 0 0;transform-origin:0 100%;z-index:3;background-color:#0b5a3a}
+.body{top:12%;bottom:0;border-radius:0 0 6px 6px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;font-family:Georgia,serif;color:#f6dc8c}
+.body img{width:34%}.body small{font-size:clamp(7px,2.5vw,10px);letter-spacing:.12em}.body strong{font-size:clamp(20px,7.5vw,32px);line-height:1}.body em{font-size:clamp(16px,6vw,24px);font-style:normal}
+.pk::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff4 48%,transparent 60%);background-size:250% 100%;animation:sheen 3.5s infinite}
+@keyframes sheen{from{background-position:130% 0}to{background-position:-50% 0}}
+.peek{position:absolute;left:8%;right:8%;top:-6%;height:30%;z-index:1;opacity:0;display:flex;justify-content:center}
+.peek i{width:46%;margin:0 -6%;border-radius:8px;background:linear-gradient(#ffd966,#fff6c8);border:3px solid #7bbcff;box-shadow:0 0 18px #ffd966}
+.peek i:nth-child(1){transform:rotate(-9deg)}.peek i:nth-child(3){transform:rotate(9deg)}
+.tr .strip,.tr .peek{transition:transform .35s,opacity .35s}
+.open .strip{transform:translate(70vw,-70vh) rotate(-70deg)!important;transition:1s}
+.open .body{transform:translateY(90vh);opacity:0;transition:.9s .25s}.open .peek{transform:translateY(-120px) scale(1.4);opacity:0;transition:.9s .2s}
+/* kad */
+.card{width:100%;aspect-ratio:5/7.3;border-radius:14px;padding:3px;position:relative;container-type:inline-size;background:linear-gradient(150deg,var(--a),var(--b))}
+.ci{height:100%;border-radius:11px;background:linear-gradient(#fffaf0,#f8ecc8);color:#1c2a4a;padding:4.5cqw;display:flex;flex-direction:column;gap:2.4cqw}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:4.6cqw;font-weight:800;color:var(--b)}.top span:last-child{color:#e8a400;letter-spacing:.2em}
+.tt{font-size:7.4cqw;font-weight:800;text-align:center;min-height:17cqw;display:flex;align-items:center;justify-content:center;line-height:1.12}
+.art{border-radius:8px;border:2px solid #234b8a;overflow:hidden;aspect-ratio:5/3}.art svg{display:block;width:100%;height:100%}
+.band{background:#1f4f9a;color:#fff;text-align:center;font-size:3.9cqw;font-weight:700;padding:1.6cqw;letter-spacing:.08em;border-radius:3px}
+.sent{flex:1;font-size:4.7cqw;text-align:center;display:flex;align-items:center;justify-content:center;line-height:1.3}
+.ft{display:flex;align-items:center;gap:2cqw;font-size:4.1cqw;border-top:1px solid #1c2a4a22;padding-top:2cqw}.ft img{height:8cqw}.ft b{flex:1}.ft i{color:#2d56a8;font-style:normal;font-weight:700}
+.t-C{--a:#c9d0da;--b:#7a8594}.t-U{--a:#8de6b0;--b:#1f9d62}.t-R{--a:#9fd0ff;--b:#2f7de0}.t-E{--a:#d6a6ff;--b:#8a3fd6}.t-L{--a:#ffe27a;--b:#d89200;box-shadow:0 0 20px #ffcf3f}.t-M{--a:#ff8a8a;--b:#d11a1a;box-shadow:0 0 24px #ff2a2a}
+.col .t-L{animation:gl 2.2s infinite}.col .t-M{animation:gm 1.6s infinite}
+@keyframes gl{50%{box-shadow:0 0 34px #ffd84a,0 0 6px #fff}}@keyframes gm{50%{box-shadow:0 0 40px #ff3030,0 0 8px #ffb0b0}}
+.bkc{height:100%;border-radius:14px;border:3px solid #d9ac3f;background:radial-gradient(#25306e,#0b0f33);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:Georgia,serif;color:#f6dc8c;font-size:14px;letter-spacing:.12em}.bkc img{width:40%}
+.fl{width:min(74vw,310px);perspective:1200px;position:relative;animation:pop .5s both}
+.fl .in{position:relative;transition:transform .7s;transform-style:preserve-3d}.fl.on .in{transform:rotateY(180deg)}
+.fl .front{backface-visibility:hidden;transform:rotateY(180deg)}.fl .bk{position:absolute;inset:0;backface-visibility:hidden}
+.fl.out{transform:translateX(-130vw) rotate(-18deg);transition:.45s ease-in}
+.fl.g3.on .card{animation:gl 1.8s infinite}.fl.g4.on .card{animation:gl 1.2s infinite}.fl.g5.on .card{animation:gm 1s infinite}
+@keyframes pop{from{transform:translateY(60vh) scale(.5);opacity:0}}
+.sp{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);animation:sp 1s ease-out forwards;pointer-events:none}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.flash{position:fixed;inset:0;pointer-events:none;animation:fl .7s forwards;z-index:9}@keyframes fl{from{opacity:.7}to{opacity:0}}
+/* koleksi */
+.col{justify-content:flex-start;overflow-y:auto;gap:10px;padding-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:560px}
+.grid .card{animation:fly .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes fly{from{transform:translate(var(--fx),var(--fy)) scale(.3) rotate(var(--r));opacity:0}}
+.col .grid .card.t-L{animation:fly .95s both,gl 2.2s 1.4s infinite;animation-delay:calc(var(--i)*55ms),calc(var(--i)*55ms + 1s)}
+.col .grid .card.t-M{animation:fly .95s both,gm 1.6s 1.4s infinite;animation-delay:calc(var(--i)*55ms),calc(var(--i)*55ms + 1s)}
+.row{display:flex;gap:10px;margin-top:8px;margin-bottom:20px}.row .btn{font-size:14px;padding:11px 16px;width:auto}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body>
+<header><img src="logo.png" alt=""><div><b>SK Hutchings</b><small>Buku Pengurusan 2027</small></div><button class="ib" id="snd" aria-label="Bunyi">🔊</button><button class="ib" id="out" aria-label="Keluar">⎋</button></header>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+const D=DATA,$=s=>document.querySelector(s),app=$('#app'),K='CURELM'.replace('CURELM','CUREL').split('');
+const T=['C','U','R','E','L','M'],TN=['Common','Uncommon','Rare','Epic','Legendary','Mythic'];
+const AR={P:'PENTADBIRAN',K:'KURIKULUM',H:'HAL EHWAL MURID',O:'KOKURIKULUM'},AC={P:'#6fa0e0',K:'#6cc070',H:'#e07aa0',O:'#e0a040'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let user,mute=false,ac;
+async function hash(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(D.salt+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* bunyi */
+function tone(f,t,d,ty,v){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function noise(d,v){const n=ac.sampleRate*d,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;s.buffer=b;s.connect(g).connect(ac.destination);s.start()}
+function sfx(k){if(mute)return;try{ac=ac||new AudioContext();const t=ac.currentTime,b=[392,440,494,523,587,659][k],N=[[0],[0,4],[0,4,7],[0,4,7,12],[0,4,7,12,16,19],[0,3,7,12,15,19,24]][k];N.forEach((n,i)=>tone(b*2**(n/12),t+i*.08,.45,k>3?'triangle':'sine',.14));if(k>=3){noise(.5,.18);tone(b/2,t,.9,'sawtooth',.06)}}catch(e){}}
+function tearSfx(){if(mute)return;try{ac=ac||new AudioContext();noise(.6,.3)}catch(e){}}
+$('#snd').onclick=e=>{mute=!mute;e.target.textContent=mute?'🔇':'🔊'};$('#out').onclick=()=>{user=null;login()};
+/* ilustrasi */
+const OBJ={
+lead:'<rect x="104" y="78" width="88" height="8" fill="#8a5a2b"/><rect x="116" y="54" width="40" height="25" rx="2" fill="#333"/><rect x="119" y="57" width="34" height="19" fill="#7cc4ff"/><rect x="174" y="28" width="2" height="50" fill="#555"/><path d="M176 28h20l-5 8 5 8h-20z" fill="#e62020"/>',
+class:'<rect x="104" y="22" width="88" height="58" rx="3" fill="#2f5d3a" stroke="#8a5a2b" stroke-width="4"/><text x="120" y="62" font-size="26" fill="#fff" font-family="sans-serif" font-weight="700">ABC</text>',
+money:'<g fill="#ffd23c" stroke="#b88700"><ellipse cx="130" cy="86" rx="17" ry="5"/><ellipse cx="130" cy="80" rx="17" ry="5"/><ellipse cx="130" cy="74" rx="17" ry="5"/><ellipse cx="130" cy="68" rx="17" ry="5"/></g><rect x="156" y="50" width="32" height="42" rx="4" fill="#444"/><rect x="160" y="54" width="24" height="10" fill="#9fe0a0"/>',
+sport:'<circle cx="135" cy="72" r="18" fill="#fff" stroke="#222" stroke-width="2"/><path d="M135 62l9 6-3 11h-12l-3-11z" fill="#222"/><path d="M168 92l10-30 10 30z" fill="#ff7a1a"/>',
+pc:'<rect x="108" y="30" width="62" height="42" rx="3" fill="#333"/><rect x="112" y="34" width="54" height="34" fill="#8fd3ff"/><path d="M116 62l12-12 10 8 14-16 10 10" stroke="#1d6fd0" stroke-width="3" fill="none"/><rect x="130" y="72" width="18" height="8" fill="#555"/><rect x="118" y="80" width="42" height="5" rx="2" fill="#777"/>',
+care:'<path d="M140 88c-30-20-30-42-12-42 8 0 12 6 12 6s4-6 12-6c18 0 18 22-12 42z" fill="#ff5b8a"/><rect x="170" y="62" width="22" height="30" rx="3" fill="#fff" stroke="#e33"/><path d="M181 68v18M172 77h18" stroke="#e33" stroke-width="4"/>',
+uni:'<path d="M148 30l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#ffcf3f" stroke="#c88a00" stroke-width="2"/><rect x="170" y="70" width="22" height="22" rx="3" fill="#2f7de0"/>',
+safe:'<path d="M148 26l32 10v24c0 16-12 27-32 34-20-7-32-18-32-34V36z" fill="#2f7de0" stroke="#17458f" stroke-width="3"/><path d="M134 60l10 10 18-22" stroke="#fff" stroke-width="7" fill="none"/>',
+duty:'<circle cx="145" cy="58" r="30" fill="#fff" stroke="#c33" stroke-width="5"/><path d="M145 58V40M145 58l14 8" stroke="#222" stroke-width="4"/><rect x="172" y="76" width="22" height="9" rx="4" fill="#bbb"/>',
+book:'<rect x="108" y="74" width="62" height="12" fill="#d33"/><rect x="112" y="62" width="56" height="12" fill="#2f7de0"/><rect x="106" y="50" width="60" height="12" fill="#2b9e4f"/><rect x="112" y="38" width="52" height="12" fill="#f5a623"/><rect x="176" y="50" width="18" height="36" fill="#fff" stroke="#888"/>',
+doc:'<rect x="112" y="30" width="52" height="60" rx="3" fill="#fff" stroke="#888" stroke-width="2"/><rect x="126" y="25" width="24" height="9" rx="3" fill="#777"/><g stroke="#4a6fb5" stroke-width="3"><path d="M120 46h36M120 56h36M120 66h26"/></g><rect x="168" y="62" width="26" height="28" fill="#f5c04a"/>'};
+const TH=[[/guru besar|pengerusi|penolong kanan|naib|penasihat/i,'lead'],[/kelas|prasekolah|pembantu guru/i,'class'],[/kewangan|juruaudit|bendahari/i,'money'],[/sukan|bola|olahraga|badminton|jaring|baling|segak/i,'sport'],[/data|komputer|makmal|jadual|stem|mmi|peperiksaan|pbs|pbd|kompetensi|plc|kbat|hip\b/i,'pc'],[/kebajikan|kaunseling|kantin|rmt|kesihatan|ppda|taskal|spbt|mentor|kanak|rimup|pibks/i,'care'],[/kadet|bulan sabit|kelab|persatuan|alam sekitar|hijau|pencegahan/i,'uni'],[/disiplin|pengawas|keselamatan|kebersihan|3k|dashboard/i,'safe'],[/bertugas/i,'duty'],[/panitia|bahasa|nilam|sumber|perpustakaan|literasi|pemulihan|buku/i,'book']];
+const SN={lead:'Memimpin dan menyelaras keputusan penting sekolah.',class:'Mendidik dan menjaga murid di dalam kelas setiap hari.',money:'Menjaga rekod wang dan semakan kewangan supaya telus.',sport:'Melatih dan menggerakkan murid dalam sukan dan permainan.',pc:'Menyediakan data, jadual dan sistem untuk kelancaran sekolah.',care:'Membantu kebajikan, kesihatan dan keperluan murid.',uni:'Membimbing murid dalam kelab, persatuan dan badan beruniform.',safe:'Menjaga disiplin, keselamatan dan kebersihan warga sekolah.',duty:'Menjaga ketertiban dan menyampaikan tema mingguan.',book:'Merancang pengajaran, bahan dan bacaan bagi bidang ini.',doc:'Menyediakan rekod, laporan dan semakan supaya kerja tersusun.'};
+const theme=t=>(TH.find(x=>x[0].test(t))||[0,'doc'])[1];
+function art(th,a,k){const c=AC[a],sh=['#8a96a8','#2fa66a','#3f8be8','#9a52e0','#e0a000','#d92b2b'][k];
+return`<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s${a}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#fff6d8"/></linearGradient></defs><rect width="200" height="120" fill="url(#s${a}${k})"/><circle cx="26" cy="22" r="11" fill="#ffe27a"/><rect y="94" width="200" height="26" fill="${c}" opacity=".55"/>${OBJ[th]}<rect x="48" y="62" width="44" height="40" rx="12" fill="${sh}"/>${k==0||k==5?'<path d="M70 64l-5 12 5 6 5-6z" fill="#e33"/>':'<path d="M70 64l-5 8 5 8 5-8z" fill="#fff"/>'}<rect x="52" y="98" width="14" height="14" rx="3" fill="#2a2a45"/><rect x="74" y="98" width="14" height="14" rx="3" fill="#2a2a45"/><rect x="40" y="66" width="12" height="26" rx="6" fill="${sh}"/><rect x="88" y="66" width="12" height="26" rx="6" fill="${sh}"/><circle cx="70" cy="46" r="15" fill="#f1c27d"/><path d="M55 44c0-14 30-14 30 0-6-6-24-6-30 0z" fill="#2a2018"/><circle cx="65" cy="48" r="1.8" fill="#222"/><circle cx="75" cy="48" r="1.8" fill="#222"/><path d="M65 54q5 4 10 0" stroke="#a33" stroke-width="1.6" fill="none"/></svg>`}
+function card(c,full){const[t,ti,a]=c,k=T.indexOf(t);return`<div class="card t-${t}"><div class="ci"><div class="top"><span>${TN[k].toUpperCase()}</span><span>${'★'.repeat(k+1)}</span></div><div class="tt">${esc(ti)}</div><div class="art">${art(theme(ti),a,k)}</div><div class="band">${AR[a]}</div><div class="sent">${SN[theme(ti)]}</div><div class="ft"><img src="logo.png" alt=""><b>SK Hutchings</b><i>Edisi 2027</i></div></div></div>`}
+/* skrin */
+function login(){app.className='';app.innerHTML=`<div class="stage sm tr"><div class="pack"><div class="pk body" style="top:0;position:absolute"><img src="logo.png" alt=""><small>SK HUTCHINGS</small><strong>PEK</strong><strong>TUGASAN</strong><em>2027</em></div></div></div><h1 class="serif">Pek Tugasan 2027</h1><p class="hint">Masukkan <b>4 digit</b> PIN cikgu</p><div class="pins">${'<input inputmode="numeric" maxlength="1" pattern="[0-9]">'.repeat(4)}</div><p class="err"></p><button class="btn" id="go">🔓 Buka pek saya</button>`;
+const I=[...app.querySelectorAll('input')];I[0].focus();
+I.forEach((e,i)=>{e.oninput=()=>{e.value=e.value.replace(/\D/g,'');if(e.value&&I[i+1])I[i+1].focus()};e.onkeydown=ev=>{if(ev.key==='Backspace'&&!e.value&&I[i-1])I[i-1].focus();if(ev.key==='Enter')$('#go').click()}});
+$('#go').onclick=async()=>{const p=I.map(x=>x.value).join('');const h=p.length==4?await hash(p):'';const u=D.t.find(x=>x.h===h);if(!u){$('.err').textContent=p.length<4?'Masukkan 4 digit PIN.':'PIN tidak sah. Semak PIN dan cuba lagi.';$('.pins').classList.remove('shake');void $('.pins').offsetWidth;$('.pins').classList.add('shake');return}
+user=u;pack()}}
+function pack(){app.className='';app.innerHTML=`<h2 class="serif">Cikgu ${esc(user.n)}</h2><div class="stage" id="st"><div class="peek"><i></i><i></i><i></i></div><div class="pack tr" id="pk"><div class="pk strip"></div><div class="pk body"><img src="logo.png" alt=""><small>SK HUTCHINGS</small><small>BUKU PENGURUSAN</small><strong>PEK</strong><strong>TUGASAN</strong><em>2027</em><small>KOLEKSI KAD TUGASAN GURU</small></div></div></div><button class="btn" id="tear">✦ Koyak pek</button><p class="hint">Atau leret di mana-mana arah</p>`;
+const st=$('#st'),pk=$('#pk'),sp=$('.strip'),pe=$('.peek');let x0,y0,drag=false,p=0;
+const set=v=>{p=Math.max(0,Math.min(1,v));sp.style.transform=`translate(${p*40}px,${-p*70}px) rotate(${-p*30}deg)`;pe.style.opacity=Math.min(1,p*2.2);pe.style.transform=`translateY(${-p*30}px)`};
+const fin=()=>{if(st.classList.contains('open'))return;tearSfx();st.classList.add('open');setTimeout(()=>cards(),1250)};
+pk.onpointerdown=e=>{drag=true;x0=e.clientX;y0=e.clientY;pk.classList.remove('tr');pk.setPointerCapture(e.pointerId)};
+pk.onpointermove=e=>{if(drag)set(Math.hypot(e.clientX-x0,e.clientY-y0)/170)};
+pk.onpointerup=()=>{drag=false;pk.classList.add('tr');if(p>.5)fin();else set(0)};
+$('#tear').onclick=()=>{pk.classList.add('tr');set(1);setTimeout(fin,250)}}
+function cards(){const L=user.c.map((c,i)=>[c,i]).sort((a,b)=>T.indexOf(a[0][0])-T.indexOf(b[0][0])||a[1]-b[1]).map(x=>x[0]);let i=0,flipped=false,busy=false;
+app.innerHTML=`<p class="hint" id="cnt"></p><div id="slot"></div><button class="btn" id="nx"></button><p class="hint">Ketik kad atau leret ke kiri</p>`;
+const slot=$('#slot'),nx=$('#nx');
+function show(){const c=L[i],k=T.indexOf(c[0]);flipped=false;busy=true;$('#cnt').textContent=`Kad ${i+1} / ${L.length}`;nx.textContent=i<L.length-1?'Kad seterusnya →':'Lihat koleksi →';
+slot.innerHTML=`<div class="fl g${k}"><div class="in"><div class="bk"><div class="bkc"><img src="logo.png" alt="">SK HUTCHINGS</div></div><div class="front">${card(c)}</div></div></div>`;
+const f=$('.fl');f.onpointerdown=e=>{f._x=e.clientX};f.onpointerup=e=>{const d=e.clientX-f._x;if(d<-50)next();else if(Math.abs(d)<12)next()};
+setTimeout(()=>{f.classList.add('on');setTimeout(()=>{sfx(k);fx(f,k);flipped=true;busy=false},350)},650)}
+function fx(f,k){if(k<2)return;const col=['','','#7bbcff','#d6a6ff','#ffd84a','#ff5a5a'][k];for(let n=0;n<k*7;n++){const s=document.createElement('span');s.className='sp';const a=Math.random()*6.28,r=90+Math.random()*130;s.style.cssText=`--c:${col};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${Math.random()*.25}s`;f.appendChild(s)}if(k>=4){const d=document.createElement('div');d.className='flash';d.style.background=col;document.body.appendChild(d);setTimeout(()=>d.remove(),800);navigator.vibrate&&navigator.vibrate(k==5?[60,40,120]:50)}}
+function next(){if(busy)return;busy=true;if(i>=L.length-1){return collection()}const f=$('.fl');f.classList.add('out');setTimeout(()=>{i++;show()},420)}
+nx.onclick=next;show()}
+function collection(){app.className='col';const L=user.c.slice().sort((a,b)=>T.indexOf(b[0])-T.indexOf(a[0]));
+app.innerHTML=`<h2 class="serif">Koleksi Tugasan</h2><p class="hint">Cikgu ${esc(user.n)} · ${L.length} kad</p><div class="grid">${L.map(c=>card(c)).join('')}</div><div class="row"><button class="btn" id="re">↻ Buka pek semula</button></div>`;
+$('#re').onclick=pack;const cx=innerWidth/2,cy=innerHeight*.45;
+app.querySelectorAll('.grid .card').forEach((e,i)=>{const r=e.getBoundingClientRect();e.style.cssText=`--i:${Math.min(i,24)};--fx:${cx-r.left-r.width/2}px;--fy:${cy-r.top-r.height/2}px;--r:${(Math.random()*40-20).toFixed(0)}deg`});sfx(4)}
+login();
+</script></body></html>
